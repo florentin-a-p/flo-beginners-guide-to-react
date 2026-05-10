@@ -1,0 +1,77 @@
+<body> 
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@16.12.0/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@16.12.0/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.8.3/babel.js"></script>
+    <script src="https://unpkg.com/prop-types@15.6.1/prop-types.js"></script>
+    <script type="text/babel">
+
+        const rootElement = document.getElementById('root')
+       
+    //    function CharacterCount(text) {
+    //         return `the text "${text}" has ${text.length} characters`
+    //    }
+
+    //    function CharacterCount2({text}) {
+    //         return `the text "${text}" has ${text.length} characters`
+    //    }
+
+    //    function CharacterCount3({text}) {
+    //         return (
+    //             <div>
+    //                 the text "{text}" has {text.length} characters        
+    //             </div>
+    //         )
+    //    }
+
+    //    function CharacterCount3({text}) {
+    //         return (
+    //             <div>
+    //                 the text "{text}" has <strong> {text.length} </strong> characters        
+    //             </div>
+    //         )
+    //    }
+
+    //    function CharacterCount3({text}) {
+    //     const length = text.length ? text.length : 'No'
+    //         return (
+    //             <div>
+    //                 the text "{text}" has <strong> {text.length} </strong> characters        
+    //             </div>
+    //         )
+    //    }
+
+       function CharacterCount3({text}) {
+            return (
+                <div>
+                    {`the text "${text}" has`}  
+                    {text.length ? <strong> {text.length}  </strong> : ' No '} 
+                    {`characters`}
+                </div>
+            )
+       }
+
+        // const element = <div> {CharacterCount("flo")} </div>
+        // const element2 = 
+        // <div> 
+        //     <CharacterCount2 text = "flo"></CharacterCount2>
+        //     <CharacterCount2 text = "no"></CharacterCount2>
+        // </div>
+
+        const element3 =  
+        <>
+            <CharacterCount3 text = "rocky" />
+            <CharacterCount3 text = "gerung" />
+            <CharacterCount3 text = "" />
+        </>
+
+       
+        console.log("flo is logging: ")
+        // console.log(element)
+        
+        // ReactDOM.render(element,rootElement)
+        // ReactDOM.render(element2,rootElement)
+        ReactDOM.render(element3,rootElement)
+    
+    </script>
+</body>

@@ -1,0 +1,45 @@
+<body> 
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@16.12.0/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@16.12.0/umd/react-dom.development.js"></script>
+    <script type="text/javascript">
+        const rootElement = document.getElementById('root')
+        const element = React.createElement('div', {
+            children: 'hello world',
+            className: 'container'
+        })
+        const element2 = React.createElement('div', {
+            children: 'hello flo!!!',
+            className: 'container'
+        })
+        const element3 = React.createElement('div', {
+            className: 'container'
+        }, 'goodbye flo!!!', 'goodbye pepps')
+        const element4 = React.createElement('div', {
+            children: ['goodbye flo!!!', 'goodbye pepps'],
+            className: 'container'
+        })
+
+        console.log(element)
+        console.log(element2)
+        console.log(element3)
+        console.log(element4)
+
+        ReactDOM.render([element, 
+            element2, 
+            element3, 
+            element4
+        ],rootElement)
+        // ReactDOM.render(element2,rootElement)
+        
+        // const element = document.createElement('div')
+        // element.textContent = 'Hello world '
+        // element.className = 'container'
+        // rootElement.appendChild(element)
+
+        // const element2 = document.createElement('div')
+        // element2.textContent = 'Hello flo!!!'
+        // element2.className = 'container'
+        // rootElement.appendChild(element2)
+    </script>
+</body>

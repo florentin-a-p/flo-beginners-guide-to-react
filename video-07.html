@@ -1,0 +1,33 @@
+<body> 
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@16.12.0/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@16.12.0/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.8.3/babel.js"></script>
+    <script type="text/babel">
+
+        const rootElement = document.getElementById('root')
+        const helloElement = <div> hello world!! </div>
+        const byeElement = <div> bye world!! </div>
+
+        const helloElement2 = () => <div> hello world!! </div>
+        const helloElement3 = (propszz) => <div> hello {propszz}!! </div>
+        const Message = (propszz) => <div> hello {propszz.name}!! </div>
+
+        const element = 
+        <React.Fragment>
+            <Message name= "donkeeyyy" /> 
+            <Message> rockyy </Message> 
+            {helloElement}
+            {byeElement}
+            {helloElement2()}
+            {helloElement3("flo!!")}
+            {Message({name:"ryan"})}
+        </React.Fragment>
+
+        console.log("flo is logging: ")
+        console.log(element)
+        
+        ReactDOM.render(element,rootElement)
+
+    </script>
+</body>

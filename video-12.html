@@ -1,0 +1,55 @@
+<body> 
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@16.12.0/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@16.12.0/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.8.3/babel.js"></script>
+    <script src="https://unpkg.com/prop-types@15.6.1/prop-types.js"></script>
+    <style>
+    </style>
+    <script type="text/babel">
+        const rootElement = document.getElementById('root')
+
+        const countEvents = 15
+        const inputTyped = "hellothere!!!"
+        const state = ({countEvents, inputTyped})
+
+        function handleClick() {
+            console.log(event.nativeEvent)
+            setState({countEvents: state.countEvents + 1})
+        }
+
+        function App() {
+            return (
+                <>
+                    <p>
+                        There have been {state.countEvents} events
+                    </p>
+                    <p>
+                        <button onClick={handleClick}> Click me </button>
+                    </p>
+                    <p>
+                        You typed: {state.inputTyped}
+                    </p>
+                    <p>
+                        <input onChange = {() => setState({inputTyped: event.target.value})} />
+                    </p>
+                </>
+            )
+        }
+
+        // <button onClick={() => setState({countEvents: countEvents + 1})}> Click here </button>
+
+        function setState(newState) {
+            Object.assign(state, newState)
+            renderApp()
+        }
+
+        function renderApp() {
+            ReactDOM.render(<App />,rootElement)
+        }
+
+        renderApp()
+        
+
+    </script>
+</body> 

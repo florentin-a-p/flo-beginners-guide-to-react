@@ -1,0 +1,95 @@
+<body> 
+    <div id="root"></div>
+    <script src="https://unpkg.com/react@16.12.0/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@16.12.0/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.8.3/babel.js"></script>
+    <script src="https://unpkg.com/prop-types@15.6.1/prop-types.js"></script>
+    <style>
+        .kotak {
+            border: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+        .box--large {
+            width: 270px;
+            height: 270px;
+        }
+        .box--medium {
+            width: 180px;
+            height: 180px;
+        }
+        .box--small {
+            width: 90px;
+            height: 90px;
+        }
+    </style>
+    <script type="text/babel">
+        const rootElement = document.getElementById('root')
+
+        // function Box(props) {
+        //     // return <div className = "box" {...props} />
+        //     return <div className = "box" {...props} />
+        // }
+
+        function Box({className, style, size, ...rest}) {
+            const sizeClassName = size ? `box--${size}` : ''
+            return <div 
+                className = {`kotak ${className} ${sizeClassName}`}
+                style = {{fontStyle: 'italic', ...style}} 
+                {...rest} 
+            />
+        }
+ 
+
+        const element = (
+            <span>
+                <Box 
+                    size = "small"
+                    style =  {{backgroundColor: 'lightblue'}}
+                > 
+                    small lightblue box 
+                </Box>
+                <Box 
+                    size = "medium" 
+                    style =  {{backgroundColor: 'lightgreen'}}
+                > 
+                    medium lightgreen box 
+                </Box>
+                <Box 
+                    size = "large" 
+                    style =  {{backgroundColor: 'pink'}}
+                > 
+                    large pink box 
+                </Box>
+            </span>
+        )
+
+        // const element = (
+        //     <span>
+        //         <Box 
+        //             className = "box--small" 
+        //             style =  {{fontStyle: 'italic', backgroundColor: 'lightblue'}}
+        //         > 
+        //             small lightblue box 
+        //         </Box>
+        //         <Box 
+        //             className = "box--medium" 
+        //             style =  {{fontStyle: 'italic', backgroundColor: 'lightgreen'}}
+        //         > 
+        //             medium lightgreen box 
+        //         </Box>
+        //         <Box 
+        //             className = "box--large" 
+        //             style =  {{fontStyle: 'italic', backgroundColor: 'pink'}}
+        //         > 
+        //             large pink box 
+        //         </Box>
+        //     </span>
+        // )
+
+        ReactDOM.render(element,rootElement)
+
+    </script>
+</body> 
